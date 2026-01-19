@@ -16,7 +16,6 @@ import bootcamp.db.repository.UserRepository;
 public class UserServiceImpl implements UserService {
 
   private final UserRepository userRepository;
-
   private final CacheService cacheService;
 
   public UserServiceImpl(UserRepository userRepository, CacheService cacheService) {
@@ -26,8 +25,7 @@ public class UserServiceImpl implements UserService {
 
   @Override
   public List<User> findAll() {
-	//TODO return find all from repository
-    return ;
+    return userRepository.findAll();
   }
 
   @Override
@@ -37,25 +35,21 @@ public class UserServiceImpl implements UserService {
 
   @Override
   public User upsert(User user) {
-	//TODO store user and return result
-    return ;
+    return userRepository.save(user);
   }
 
   @Override
   public void delete(UUID id) {
-	//TODO delete by id
-    
+    userRepository.deleteById(id);
   }
 
   @Override
   public Optional<User> findByUsername(String username) {
-	//TODO find by username
-    return ;
+    return userRepository.findByUsername(username);
   }
 
   @Override
   public Optional<User> findByEmail(String email) {
-	//TODO find by email
-    return ;
+    return userRepository.findByEmail(email);
   }
 }

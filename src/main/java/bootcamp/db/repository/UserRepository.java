@@ -11,9 +11,8 @@ import java.util.UUID;
 @Repository
 public interface UserRepository extends JpaRepository<User, UUID> {
 
-  //TODO create find by username
-  Optional<User> ;
+  Optional<User> findByUsername(String username);
 
-  //TODO create find by email use native query
-  Optional<User> ;
+  @Query(value = "SELECT * FROM users u WHERE u.email = ?1", nativeQuery = true)
+  Optional<User> findByEmail(String email);
 }
